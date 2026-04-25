@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi niña hermosa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primario: #ff4d6d;
+            --color-secundario: #ff8fa3;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            font-family: 'Quicksand', sans-serif;
+            background-color: #fff0f3;
+            color: #590d22;
+        }
+
+        section {
+            display: none;
+            min-height: 100vh;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .active { display: flex; }
+
+        /* --- PREGUNTA INICIAL --- */
+        .box-pregunta {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 3px solid var(--color-primario);
+            z-index: 10;
+        }
+
+        .error-x {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 150px;
+            color: red;
+            font-weight: bold;
+            z-index: 1000;
+            text-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        /* --- CONTADOR --- */
+        #contador { font-size: 8rem; color: var(--color-primario); font-family: 'Pacifico', cursive; }
+        #love-screen h1 { font-size: 6rem; font-family: 'Dancing Script', cursive; animation: pulse 1s infinite; }
+
+        /* --- LLUVIA DE ROSAS --- */
+        .rose {
+            position: fixed;
+            top: -50px;
+            font-size: 30px;
+            z-index: 999;
+            user-select: none;
+            animation: fall linear forwards;
+        }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+        /* --- BOTONES --- */
+        .btn-style {
+            background-color: var(--color-primario);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            transition: 0.3s;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .btn-heart, .btn-arrow {
+            background-color: var(--color-primario);
+            color: white;
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.4);
+            margin-top: 30px;
+            font-family: 'Dancing Script', cursive;
+            border: none;
+            transition: 0.3s;
+        }
+        .btn-style:hover, .btn-heart:hover, .btn-arrow:hover { transform: scale(1.1) translateY(-5px); }
+
+        .titulo-bonito { font-family: 'Dancing Script', cursive; font-size: 3.5rem; color: var(--color-primario); margin-bottom: 20px; }
+        
+        .poema-container, .mensaje-final {
+            max-width: 800px;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            line-height: 1.8;
+            font-size: 1.2rem;
+            white-space: pre-line;
+            margin-top: 20px;
+        }
+
+        img { border-radius: 20px; margin: 20px 0; max-width: 300px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+    </style>
+</head>
+<body>
+
+    <audio id="musica" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="error-mark" class="error-x">❌</div>
+
+    <section id="seccion-pregunta" class="active">
+        <div class="box-pregunta">
+            <h2 class="titulo-bonito">¿Quién es la niña más hermosa del mundo?</h2>
+            <button class="btn-style" onclick="acierto()">Riss</button>
+            <button class="btn-style" onclick="error()">Otra niña</button>
+        </div>
+    </section>
+
+    <section id="seccion-contador">
+        <div id="contador">3</div>
+    </section>
+
+    <section id="seccion-love">
+        <div id="love-screen"><h1>Love</h1></div>
+        <div id="snoopy-part" style="display:none;">
+            <h1 class="titulo-bonito">Para niña mas hermosa del mundo Riss...</h1>
+            <img src="snoopy.png" alt="Snoopy"> <br>
+            <button class="btn-heart" onclick="siguiente(3)">❤ presiona aca si eres hermosa ❤</button>
+        </div>
+    </section>
+
+    <section id="seccion-poema">
+        <h1 class="titulo-bonito">El poema mas hermosa para la mujer mas hermosa</h1>
+        <div class="poema-container">
+            Oye mi amor…
+
+            yo sé que a veces soy terco,
+            que la vida me ha visto caer mil veces
+            y volver como si nada…
+            pero contigo es diferente,
+            contigo no es costumbre…
+            es necesidad.
+
+            Porque si amar es tropezar,
+            yo contigo me caigo sin miedo,
+            me lanzo sin pensar,
+            y aunque duela,
+            aunque a veces queme…
+            yo vuelvo a elegirte.
+
+            Sí, a ti. Siempre a ti.
+
+            Porque tienes esa forma rara
+            de hacer que todo valga la pena,
+            de convertir mis errores
+            en historias bonitas,
+            de hacerme sentir
+            que incluso cuando fallo…
+            estoy en el lugar correcto.
+
+            Y si la vida me pone la misma piedra mil veces,
+            yo no la esquivo…
+            porque si al caer estás tú,
+            entonces no es caída,
+            es destino.
+
+            Eres tú mi debilidad favorita,
+            mi problema más bonito,
+            la única razón por la que digo:
+            “una vez más… no importa cómo termine”.
+
+            Porque amarte no es algo que me pase…
+            es algo que decido,
+            todos los días,
+            a cada rato,
+            en cada pensamiento donde apareces sin avisar.
+
+            Y si algún día todo se complica,
+            si el mundo se pone en contra,
+            si la vida intenta separarnos…
+            yo voy a seguir aquí,
+            de necio, de loco, de enamorado,
+            tropezando contigo
+            las veces que haga falta.
+
+            Porque hay amores que se evitan…
+            pero el nuestro no.
+            El nuestro se insiste,
+            se lucha,
+            se siente…
+            y se repite.
+
+            Y yo…
+            yo te repetiría
+            toda la vida ❤️
+        </div>
+        <button class="btn-arrow" onclick="siguiente(4)">Sigue si eres hermosa ➔</button>
+    </section>
+
+    <section id="seccion-final">
+        <div class="mensaje-final">
+            <p style="font-family: 'Dancing Script', cursive; font-size: 2rem; color: var(--color-primario);">Mi niña hermosa...</p>
+            Para mí siempre serás la mujer más hermosa, lo que me hace que cada día valore tener una novia tan hermosa. Eres todo lo que quiero, todo lo que yo quiero tener, eres lo que tanto quise en esta vida. Siempre serás lo primero que he amado y lo único que amo hasta los últimos días de mi vida. <br><br>
+            Sé que tenemos nuestros problemas, pero me alegra que cada uno de esos problemas los solucionamos y estamos juntos porque nos amamos. Te amo tanto, tanto, mi amor hermosa, eres lo que tanto amo. Mi amor, no te imaginas lo mucho que te amo. Yo quiero ser feliz toda la vida contigo. <br><br>
+            Siempre me gusta que seas lo que tanto me motiva en esta vida. Eres lo único que yo adoro y te quiero toda la vida, y te pido perdón por todas esas veces que te he hecho sentir mal. Sé que a veces no sé medir mi estrés y te trato mal, pero quiero que sepas que no hay ningún segundo que me vea sin ti, no podría vivir sin ti. <br><br>
+            Amo esos ojos marrones que tanto amo, con esa carita de ángel, con ese cuerpo tan sensual, esa voz que me da paz y puedo dormir como un bebé, el cariño que me das, tus besos de buenas noches, tus “te amo”. No puedo vivir sin eso, no podría vivir sin eso. <br><br>
+            Amo todo de ti: cómo haces el amor, lo mucho que me excita todo de ti, todo lo que me enamora de solo verte, de las locuras que hacemos juntos, lo mucho que soy feliz a tu lado. Eres mi reina hermosa que amo tanto, mi amor. <br><br>
+            Siempre serás la mujer de la que tanto estoy enamorado. Es que me gustas tanto que no sé qué hacer sin ti, mi amor. Te amo mucho, mi niña hermosa, te amooo.
+        </div>
+    </section>
+
+    <script>
+        const musica = document.getElementById('musica');
+
+        function error() {
+            const x = document.getElementById('error-mark');
+            x.style.display = 'block';
+            setTimeout(() => { x.style.display = 'none'; }, 800);
+        }
+
+        // Esta función se activa al presionar RISS
+        function acierto() {
+            // Inicia la música inmediatamente
+            musica.play().catch(e => {
+                console.log("El navegador bloqueó el audio inicialmente, intentando de nuevo.");
+            });
+            
+            // Cambia a la sección del contador
+            document.getElementById('seccion-pregunta').classList.remove('active');
+            document.getElementById('seccion-contador').classList.add('active');
+            
+            iniciarContador();
+        }
+
+        function iniciarContador() {
+            let count = 3;
+            const contDiv = document.getElementById('contador');
+            const timer = setInterval(() => {
+                count--;
+                if (count > 0) {
+                    contDiv.innerText = count;
+                } else {
+                    clearInterval(timer);
+                    mostrarLove();
+                }
+            }, 1000);
+        }
+
+        function mostrarLove() {
+            document.getElementById('seccion-contador').classList.remove('active');
+            document.getElementById('seccion-love').classList.add('active');
+            
+            // Empieza la lluvia de rosas
+            setInterval(createRose, 300);
+            
+            // Muestra "Love" y luego a Snoopy
+            setTimeout(() => {
+                document.getElementById('love-screen').style.display = 'none';
+                document.getElementById('snoopy-part').style.display = 'block';
+            }, 2000);
+        }
+
+        function siguiente(pantalla) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            if(pantalla === 3) document.getElementById('seccion-poema').classList.add('active');
+            if(pantalla === 4) document.getElementById('seccion-final').classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function createRose() {
+            const rose = document.createElement('div');
+            rose.classList.add('rose');
+            rose.innerText = '🌹';
+            rose.style.left = Math.random() * 100 + "vw";
+            rose.style.animationDuration = Math.random() * 2 + 3 + "s";
+            document.body.appendChild(rose);
+            setTimeout(() => { rose.remove(); }, 5000);
+        }
+    </script>
+</body>
+</html>
